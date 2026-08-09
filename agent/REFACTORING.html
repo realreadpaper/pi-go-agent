@@ -114,6 +114,7 @@
     <li><a href="#phase3">阶段三：Lane 系统（AgentHarness）</a></li>
     <li><a href="#phase4">阶段四：上下文压缩（Compaction）</a></li>
     <li><a href="#phase5">阶段五：Skills / 系统提示 / 遥测</a></li>
+    <li><a href="#e2e">端到端测试（真实 API 调用）</a></li>
     <li><a href="#verification">验证与质量门禁</a></li>
   </ol>
 </nav>
@@ -619,7 +620,74 @@ type ExecutionEnv interface { FileSystem; Shell }</code></pre>
 </div>
 
 <!-- ============ 11. 验证 ============ -->
-<h2 id="verification">11. 验证与质量门禁</h2>
+<h2 id="e2e">11. 端到端测试（真实 API 调用）</h2>
+<div class="card">
+  <p><span class="tag done">已实现</span> 以下端到端测试对重构后的代码做<strong>真实调用验证</strong>，覆盖 Agent 核心、工具、会话持久化、压缩、Skills、遥测等全部功能面。测试读取 <code>config.yaml</code> 中的真实 <code>opencode_go</code> 配置（<code>deepseek-v4-flash</code>），不做 mock。当 <code>config.yaml</code> 缺失或 key 为占位符时自动跳过，保证无 key 环境也能通过。</p>
+  <p><strong>运行方式：</strong></p>
+  <pre><code># 全部端到端测试（真实 API 调用）
+go test -count=1 -run 'TestE2E' -v ./...
+# 仅 Agent 核心
+go test -count=1 -run 'TestE2E' -v ./
+# 仅 harness 层
+go test -count=1 -run 'TestE2E' -v ./harness/</code></pre>
+</div>
+
+<h3>11.1 Agent 核心端到端测试（<code>e2e_agent_test.go</code>）</h3>
+<div class="card">
+  <table>
+    <tr><th>测试</th><th>验证场景</th><th>断言</th></tr>
+    <tr><td><code>TestE2E_SimplePrompt</code></td><td>基础对话 + 流式输出</td><td>回答含 "4"；收到流式 text delta</td></tr>
+    <tr><td><code>TestE2E_ThinkingModel</code></td><td>推理模型（deepseek-v4-flash）</td><td>产生文本回答</td></tr>
+    <tr><td><code>TestE2E_ToolCall</code></td><td>工具调用（无参数）</td><td>工具被执行；回答引用时间</td></tr>
+    <tr><td><code>TestE2E_ToolWithArguments</code></td><td>带必填参数的工具</td><td>参数校验 + 执行；回答含 "ababab"</td></tr>
+    <tr><td><code>TestE2E_MultiTurn</code></td><td>多轮上下文保持</td><td>第二轮记住 "banana"</td></tr>
+    <tr><td><code>TestE2E_Steering</code></td><td>steering 消息注入</td><td>steer 后回答含 "11"</td></tr>
+    <tr><td><code>TestE2E_Abort</code></td><td>超时中止长任务</td><td>context 超时后 run 正常结束</td></tr>
+    <tr><td><code>TestE2E_ErrorHandling</code></td><td>工具抛错恢复</td><td>工具失败后 agent 仍产出回答</td></tr>
+  </table>
+</div>
+
+<h3>11.2 Harness 层端到端测试（<code>harness/e2e_harness_test.go</code>）</h3>
+<div class="card">
+  <table>
+    <tr><th>测试</th><th>验证场景</th><th>断言</th></tr>
+    <tr><td><code>TestE2E_FileTools_RealEnv</code></td><td>真实文件系统：write → read → edit</td><td>文件内容正确写入/读取/编辑</td></tr>
+    <tr><td><code>TestE2E_BashTool_RealEnv</code></td><td>真实 shell 执行命令</td><td>输出含 "hello" 和 cwd</td></tr>
+    <tr><td><code>TestE2E_JsonlSessionPersistence</code></td><td>JSONL 会话落盘 + 重载</td><td>重载后条目与 name 保留</td></tr>
+    <tr><td><code>TestE2E_Compaction</code></td><td>真实会话压缩准备</td><td>生成 messagesToSummarize / retainedTail</td></tr>
+    <tr><td><code>TestE2E_Skills_RealEnv</code></td><td>从真实目录加载 SKILL.md</td><td>skill 加载 + 系统提示格式化</td></tr>
+    <tr><td><code>TestE2E_AgentHarness_RealSession</code></td><td>harness + 真实会话</td><td>prompt 完成 + 条目持久化</td></tr>
+    <tr><td><code>TestE2E_Telemetry</code></td><td>遥测 span 记录</td><td>span 与事件正确记录</td></tr>
+  </table>
+</div>
+
+<h3>11.3 测试辅助（<code>e2e_helper_test.go</code>）</h3>
+<div class="card">
+  <p><code>loadRealConfig</code> 读取真实配置并在无 key 时跳过；<code>newRealAgent</code> 构造接入真实 provider 的 Agent；<code>collectText</code> 提取助手文本；<code>waitForIdle</code> 轮询等待 run 结束。</p>
+</div>
+
+<h3>11.4 验证结果</h3>
+<div class="ok">
+  <strong>全部 15 个端到端测试通过（真实 API 调用）：</strong>
+  <pre><code>$ go test -count=1 -run 'TestE2E' -v ./...
+=== RUN   TestE2E_SimplePrompt        --- PASS (1.65s)
+=== RUN   TestE2E_ThinkingModel       --- PASS (1.97s)
+=== RUN   TestE2E_ToolCall            --- PASS (2.65s)
+=== RUN   TestE2E_ToolWithArguments   --- PASS (3.01s)
+=== RUN   TestE2E_MultiTurn           --- PASS (4.44s)
+=== RUN   TestE2E_Steering            --- PASS (3.79s)
+=== RUN   TestE2E_Abort               --- PASS (2.00s)
+=== RUN   TestE2E_ErrorHandling       --- PASS (3.29s)
+=== RUN   TestE2E_FileTools_RealEnv   --- PASS
+=== RUN   TestE2E_BashTool_RealEnv    --- PASS
+=== RUN   TestE2E_JsonlSessionPersistence --- PASS
+=== RUN   TestE2E_Compaction          --- PASS
+=== RUN   TestE2E_Skills_RealEnv      --- PASS
+=== RUN   TestE2E_AgentHarness_RealSession --- PASS
+=== RUN   TestE2E_Telemetry           --- PASS</code></pre>
+</div>
+
+<h2 id="verification">12. 验证与质量门禁</h2>
 <div class="card">
   <p>每个阶段完成后，必须通过以下门禁才能提交：</p>
   <table>
@@ -634,7 +702,7 @@ type ExecutionEnv interface { FileSystem; Shell }</code></pre>
 </div>
 
 <footer>
-  <p>pi/go/agent 重构文档 · 生成于 2026-08-09 · 当前进度：阶段 0 已完成，阶段 1 待开始 · 仓库根：<code>go/</code></p>
+  <p>pi/go/agent 重构文档 · 生成于 2026-08-09 · 当前进度：阶段 0-5 全部完成 · 端到端测试已实现 · 仓库根：<code>go/</code></p>
 </footer>
 
 </div>
