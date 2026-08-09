@@ -632,32 +632,52 @@ go test -count=1 -run 'TestE2E' -v ./
 go test -count=1 -run 'TestE2E' -v ./harness/</code></pre>
 </div>
 
-<h3>11.1 Agent 核心端到端测试（<code>e2e_agent_test.go</code>）</h3>
+<h3>11.0 实现状态总览</h3>
+<div class="card">
+  <p>下表标记每个功能模块的<strong>实现状态</strong>与<strong>测试状态</strong>：</p>
+  <table>
+    <tr><th>模块</th><th>实现</th><th>单元测试</th><th>端到端测试</th></tr>
+    <tr><td>Agent 核心（Agent / loop / stream）</td><td><span class="tag done">已实现</span></td><td><span class="tag done">已测试</span></td><td><span class="tag done">已测试</span></td></tr>
+    <tr><td>OpenAI 兼容流（openai.go）</td><td><span class="tag done">已实现</span></td><td><span class="tag done">已测试</span></td><td><span class="tag done">已测试</span></td></tr>
+    <tr><td>工具调用（单工具 / 带参 / 调用链）</td><td><span class="tag done">已实现</span></td><td><span class="tag done">已测试</span></td><td><span class="tag done">已测试</span></td></tr>
+    <tr><td>多轮上下文（含 22 轮压力）</td><td><span class="tag done">已实现</span></td><td><span class="tag done">已测试</span></td><td><span class="tag done">已测试</span></td></tr>
+    <tr><td>ExecutionEnv / 文件工具 / Bash</td><td><span class="tag done">已实现</span></td><td><span class="tag done">已测试</span></td><td><span class="tag done">已测试</span></td></tr>
+    <tr><td>会话持久化（内存 + JSONL）</td><td><span class="tag done">已实现</span></td><td><span class="tag done">已测试</span></td><td><span class="tag done">已测试</span></td></tr>
+    <tr><td>AgentHarness / AgentLane</td><td><span class="tag done">已实现</span></td><td><span class="tag done">已测试</span></td><td><span class="tag done">已测试</span></td></tr>
+    <tr><td>上下文压缩（Compaction）</td><td><span class="tag done">已实现</span></td><td><span class="tag done">已测试</span></td><td><span class="tag done">已测试</span></td></tr>
+    <tr><td>Skills / 系统提示 / Prompt 模板</td><td><span class="tag done">已实现</span></td><td><span class="tag done">已测试</span></td><td><span class="tag done">已测试</span></td></tr>
+    <tr><td>遥测（Telemetry）</td><td><span class="tag done">已实现</span></td><td><span class="tag done">已测试</span></td><td><span class="tag done">已测试</span></td></tr>
+  </table>
+</div>
+
+<h3>11.1 Agent 核心端到端测试（<code>e2e_agent_test.go</code> + <code>e2e_stress_test.go</code>）</h3>
 <div class="card">
   <table>
-    <tr><th>测试</th><th>验证场景</th><th>断言</th></tr>
-    <tr><td><code>TestE2E_SimplePrompt</code></td><td>基础对话 + 流式输出</td><td>回答含 "4"；收到流式 text delta</td></tr>
-    <tr><td><code>TestE2E_ThinkingModel</code></td><td>推理模型（deepseek-v4-flash）</td><td>产生文本回答</td></tr>
-    <tr><td><code>TestE2E_ToolCall</code></td><td>工具调用（无参数）</td><td>工具被执行；回答引用时间</td></tr>
-    <tr><td><code>TestE2E_ToolWithArguments</code></td><td>带必填参数的工具</td><td>参数校验 + 执行；回答含 "ababab"</td></tr>
-    <tr><td><code>TestE2E_MultiTurn</code></td><td>多轮上下文保持</td><td>第二轮记住 "banana"</td></tr>
-    <tr><td><code>TestE2E_Steering</code></td><td>steering 消息注入</td><td>steer 后回答含 "11"</td></tr>
-    <tr><td><code>TestE2E_Abort</code></td><td>超时中止长任务</td><td>context 超时后 run 正常结束</td></tr>
-    <tr><td><code>TestE2E_ErrorHandling</code></td><td>工具抛错恢复</td><td>工具失败后 agent 仍产出回答</td></tr>
+    <tr><th>测试</th><th>验证场景</th><th>断言</th><th>状态</th></tr>
+    <tr><td><code>TestE2E_SimplePrompt</code></td><td>基础对话 + 流式输出</td><td>回答含 "4"；收到流式 text delta</td><td><span class="tag done">已实现 + 已测试</span></td></tr>
+    <tr><td><code>TestE2E_ThinkingModel</code></td><td>推理模型（deepseek-v4-flash）</td><td>产生文本回答</td><td><span class="tag done">已实现 + 已测试</span></td></tr>
+    <tr><td><code>TestE2E_ToolCall</code></td><td>工具调用（无参数）</td><td>工具被执行；回答引用时间</td><td><span class="tag done">已实现 + 已测试</span></td></tr>
+    <tr><td><code>TestE2E_ToolWithArguments</code></td><td>带必填参数的工具</td><td>参数校验 + 执行；回答含 "ababab"</td><td><span class="tag done">已实现 + 已测试</span></td></tr>
+    <tr><td><code>TestE2E_ToolCallChain</code></td><td><strong>工具调用链</strong>：单轮内连续调用多个工具（add → add → multiply）</td><td>至少 2 次工具调用；最终结果 16</td><td><span class="tag done">已实现 + 已测试</span></td></tr>
+    <tr><td><code>TestE2E_MultiTurn</code></td><td>多轮上下文保持</td><td>第二轮记住 "banana"</td><td><span class="tag done">已实现 + 已测试</span></td></tr>
+    <tr><td><code>TestE2E_MultiTurn_20Plus</code></td><td><strong>22 轮多轮上下文压力测试</strong>：逐轮累加并校验运行总数</td><td>每轮回答匹配期望总数；22 user + 22 assistant 消息</td><td><span class="tag done">已实现 + 已测试</span></td></tr>
+    <tr><td><code>TestE2E_Steering</code></td><td>steering 消息注入</td><td>steer 后回答含 "11"</td><td><span class="tag done">已实现 + 已测试</span></td></tr>
+    <tr><td><code>TestE2E_Abort</code></td><td>超时中止长任务</td><td>context 超时后 run 正常结束</td><td><span class="tag done">已实现 + 已测试</span></td></tr>
+    <tr><td><code>TestE2E_ErrorHandling</code></td><td>工具抛错恢复</td><td>工具失败后 agent 仍产出回答</td><td><span class="tag done">已实现 + 已测试</span></td></tr>
   </table>
 </div>
 
 <h3>11.2 Harness 层端到端测试（<code>harness/e2e_harness_test.go</code>）</h3>
 <div class="card">
   <table>
-    <tr><th>测试</th><th>验证场景</th><th>断言</th></tr>
-    <tr><td><code>TestE2E_FileTools_RealEnv</code></td><td>真实文件系统：write → read → edit</td><td>文件内容正确写入/读取/编辑</td></tr>
-    <tr><td><code>TestE2E_BashTool_RealEnv</code></td><td>真实 shell 执行命令</td><td>输出含 "hello" 和 cwd</td></tr>
-    <tr><td><code>TestE2E_JsonlSessionPersistence</code></td><td>JSONL 会话落盘 + 重载</td><td>重载后条目与 name 保留</td></tr>
-    <tr><td><code>TestE2E_Compaction</code></td><td>真实会话压缩准备</td><td>生成 messagesToSummarize / retainedTail</td></tr>
-    <tr><td><code>TestE2E_Skills_RealEnv</code></td><td>从真实目录加载 SKILL.md</td><td>skill 加载 + 系统提示格式化</td></tr>
-    <tr><td><code>TestE2E_AgentHarness_RealSession</code></td><td>harness + 真实会话</td><td>prompt 完成 + 条目持久化</td></tr>
-    <tr><td><code>TestE2E_Telemetry</code></td><td>遥测 span 记录</td><td>span 与事件正确记录</td></tr>
+    <tr><th>测试</th><th>验证场景</th><th>断言</th><th>状态</th></tr>
+    <tr><td><code>TestE2E_FileTools_RealEnv</code></td><td>真实文件系统：write → read → edit</td><td>文件内容正确写入/读取/编辑</td><td><span class="tag done">已实现 + 已测试</span></td></tr>
+    <tr><td><code>TestE2E_BashTool_RealEnv</code></td><td>真实 shell 执行命令</td><td>输出含 "hello" 和 cwd</td><td><span class="tag done">已实现 + 已测试</span></td></tr>
+    <tr><td><code>TestE2E_JsonlSessionPersistence</code></td><td>JSONL 会话落盘 + 重载</td><td>重载后条目与 name 保留</td><td><span class="tag done">已实现 + 已测试</span></td></tr>
+    <tr><td><code>TestE2E_Compaction</code></td><td>真实会话压缩准备</td><td>生成 messagesToSummarize / retainedTail</td><td><span class="tag done">已实现 + 已测试</span></td></tr>
+    <tr><td><code>TestE2E_Skills_RealEnv</code></td><td>从真实目录加载 SKILL.md</td><td>skill 加载 + 系统提示格式化</td><td><span class="tag done">已实现 + 已测试</span></td></tr>
+    <tr><td><code>TestE2E_AgentHarness_RealSession</code></td><td>harness + 真实会话</td><td>prompt 完成 + 条目持久化</td><td><span class="tag done">已实现 + 已测试</span></td></tr>
+    <tr><td><code>TestE2E_Telemetry</code></td><td>遥测 span 记录</td><td>span 与事件正确记录</td><td><span class="tag done">已实现 + 已测试</span></td></tr>
   </table>
 </div>
 
@@ -668,13 +688,15 @@ go test -count=1 -run 'TestE2E' -v ./harness/</code></pre>
 
 <h3>11.4 验证结果</h3>
 <div class="ok">
-  <strong>全部 15 个端到端测试通过（真实 API 调用）：</strong>
+  <strong>全部 17 个端到端测试通过（真实 API 调用）：</strong>
   <pre><code>$ go test -count=1 -run 'TestE2E' -v ./...
 === RUN   TestE2E_SimplePrompt        --- PASS (1.65s)
 === RUN   TestE2E_ThinkingModel       --- PASS (1.97s)
 === RUN   TestE2E_ToolCall            --- PASS (2.65s)
 === RUN   TestE2E_ToolWithArguments   --- PASS (3.01s)
+=== RUN   TestE2E_ToolCallChain       --- PASS (6.65s)   # 工具调用链
 === RUN   TestE2E_MultiTurn           --- PASS (4.44s)
+=== RUN   TestE2E_MultiTurn_20Plus    --- PASS (47.06s)  # 22 轮多轮上下文
 === RUN   TestE2E_Steering            --- PASS (3.79s)
 === RUN   TestE2E_Abort               --- PASS (2.00s)
 === RUN   TestE2E_ErrorHandling       --- PASS (3.29s)
@@ -702,7 +724,7 @@ go test -count=1 -run 'TestE2E' -v ./harness/</code></pre>
 </div>
 
 <footer>
-  <p>pi/go/agent 重构文档 · 生成于 2026-08-09 · 当前进度：阶段 0-5 全部完成 · 端到端测试已实现 · 仓库根：<code>go/</code></p>
+  <p>pi/go/agent 重构文档 · 生成于 2026-08-09 · 当前进度：阶段 0-5 全部完成 · 端到端测试已实现（含工具调用链 + 22 轮多轮上下文） · 仓库根：<code>go/</code></p>
 </footer>
 
 </div>
