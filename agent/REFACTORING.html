@@ -27,48 +27,24 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     line-height: 1.7;
   }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px 80px; }
-  header.hero {
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 28px;
-    margin-bottom: 36px;
-  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+  header.hero { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 36px; }
   header.hero h1 { font-size: 30px; margin: 0 0 8px; letter-spacing: -0.5px; }
   header.hero .sub { color: var(--muted); font-size: 15px; }
   .badges { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .badge {
-    font-family: var(--mono);
-    font-size: 12px;
-    padding: 4px 10px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--panel2);
-    color: var(--muted);
-  }
+  .badge { font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--panel2); color: var(--muted); }
   .badge.done { color: var(--green); border-color: rgba(63,185,80,.4); }
   .badge.todo { color: var(--yellow); border-color: rgba(210,153,34,.4); }
   .badge.core { color: var(--accent); border-color: rgba(79,140,255,.4); }
 
-  h2 {
-    font-size: 22px;
-    margin: 48px 0 16px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
-    letter-spacing: -0.3px;
-  }
+  h2 { font-size: 22px; margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); letter-spacing: -0.3px; }
   h3 { font-size: 17px; margin: 28px 0 10px; color: var(--accent); }
   h4 { font-size: 15px; margin: 20px 0 8px; }
 
   p { color: var(--text); }
   .muted { color: var(--muted); }
 
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 20px 22px;
-    margin: 16px 0;
-  }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; margin: 16px 0; }
   .card.todo { border-left: 3px solid var(--yellow); }
   .card.done { border-left: 3px solid var(--green); }
   .card.core { border-left: 3px solid var(--accent); }
@@ -76,19 +52,9 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
   .grid .card { margin: 0; }
 
-  code, pre {
-    font-family: var(--mono);
-    font-size: 13px;
-  }
+  code, pre { font-family: var(--mono); font-size: 13px; }
   code { background: var(--panel2); padding: 2px 6px; border-radius: 4px; color: #d7dce6; }
-  pre {
-    background: #0b0d12;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 16px 18px;
-    overflow-x: auto;
-    line-height: 1.6;
-  }
+  pre { background: #0b0d12; border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; overflow-x: auto; line-height: 1.6; }
   pre code { background: none; padding: 0; }
 
   table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
@@ -102,37 +68,20 @@
   .toc a { color: var(--accent); text-decoration: none; }
   .toc a:hover { text-decoration: underline; }
 
-  .step { counter-increment: step; }
-  .step-num {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 26px; height: 26px; border-radius: 50%;
-    background: var(--accent); color: #fff; font-weight: 700; font-size: 14px;
-    margin-right: 8px;
-  }
-  .step-num.todo { background: var(--yellow); }
-  .step-num.done { background: var(--green); }
-
   .tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
   .tag.done { background: rgba(63,185,80,.15); color: var(--green); }
   .tag.todo { background: rgba(210,153,34,.15); color: var(--yellow); }
   .tag.core { background: rgba(79,140,255,.15); color: var(--accent); }
 
-  .file-tree { font-family: var(--mono); font-size: 13px; line-height: 1.8; }
-  .file-tree .dir { color: var(--accent); }
+  .file-tree { font-family: var(--mono); font-size: 13px; line-height: 1.9; }
+  .file-tree .dir { color: var(--accent); font-weight: 600; }
   .file-tree .file { color: var(--text); }
   .file-tree .note { color: var(--muted); font-style: italic; }
   .file-tree .new { color: var(--green); }
+  .file-tree .arrow { color: var(--purple); }
 
   .warn { background: rgba(210,153,34,.08); border: 1px solid rgba(210,153,34,.3); border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
   .ok { background: rgba(63,185,80,.08); border: 1px solid rgba(63,185,80,.3); border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
-
-  .arrow { color: var(--muted); }
-  .checklist { list-style: none; padding-left: 0; }
-  .checklist li { padding: 6px 0 6px 28px; position: relative; }
-  .checklist li::before {
-    content: "☐"; position: absolute; left: 0; color: var(--muted); font-size: 16px;
-  }
-  .checklist li.done::before { content: "☑"; color: var(--green); }
 
   footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
 </style>
@@ -142,7 +91,7 @@
 
 <header class="hero">
   <h1>pi/go/agent — Go 重构文档</h1>
-  <div class="sub">把 <code>@earendil-works/pi-agent-core</code>（TypeScript，约 12,442 行 / 50 文件）重构为可被其他 Go 项目直接引入的独立 Go 模块。</div>
+  <div class="sub">把 <code>@earendil-works/pi-agent-core</code>（TypeScript，约 12,442 行 / 50 文件）重构为可被其他 Go 项目直接引入的独立 Go 模块。目录结构严格镜像原 TS 项目，便于后续扩展。</div>
   <div class="badges">
     <span class="badge done">已重构：核心垂直切片</span>
     <span class="badge todo">待重构：工具 / 会话 / 压缩</span>
@@ -155,15 +104,15 @@
   <ol>
     <li><a href="#overview">项目概览与目标</a></li>
     <li><a href="#principles">重构原则（工程规范）</a></li>
+    <li><a href="#mapping">目录结构映射（TS → Go）</a></li>
     <li><a href="#current">当前已完成（核心垂直切片）</a></li>
     <li><a href="#roadmap">重构路线图（分阶段）</a></li>
-    <li><a href="#phase1">阶段一：文件工具 + Bash + ExecutionEnv</a></li>
+    <li><a href="#phase1">阶段一：ExecutionEnv + 文件工具 + Bash</a></li>
     <li><a href="#phase2">阶段二：会话持久化（Session + JSONL）</a></li>
     <li><a href="#phase3">阶段三：Lane 系统（AgentHarness）</a></li>
     <li><a href="#phase4">阶段四：上下文压缩（Compaction）</a></li>
     <li><a href="#phase5">阶段五：Skills / 系统提示 / 遥测</a></li>
     <li><a href="#verification">验证与质量门禁</a></li>
-    <li><a href="#filemap">目标文件结构总览</a></li>
   </ol>
 </nav>
 
@@ -175,7 +124,7 @@
     <li><strong>其他项目可直接引入</strong>这个 Go 包（独立 <code>go.mod</code>，可 <code>go get</code>）。</li>
     <li><strong>所有实现与原实现保持一致</strong>，且符合 Go 代码规范（<code>gofmt</code> / <code>go vet</code> / 标准库优先）。</li>
   </ol>
-  <p><strong>当前状态：</strong>已完成"核心垂直切片"——Agent 类、agent-loop、OpenAI 兼容流、参数校验、proxy、配置读取。已用真实 <code>opencode_go</code> 配置端到端调通（含工具调用）。</p>
+  <p><strong>目录结构：</strong>Go 目录严格镜像原 TS 的 <code>src/</code> 目录树。每个 TS 文件对应一个 Go 文件（<code>.ts</code> → <code>.go</code>，kebab-case → snake_case），每个子目录对应一个 Go 子包。这样后续扩展时，改动位置与原项目一一对应，便于对照与维护。</p>
   <p><strong>参考产品（Rule 8）：</strong>整体架构沿用原 pi 的 <code>agent-loop.ts</code> 控制流与 <code>openai-completions.ts</code> 的流式协议；后续会话层沿用原 <code>session/jsonl</code> 的 JSONL 存储模式。</p>
 </div>
 
@@ -197,8 +146,76 @@
   <div class="warn"><strong>注意：</strong>Go 版目前只用了标准库 + <code>gopkg.in/yaml.v3</code>。后续若引入 JSON Schema 校验、diff 应用等，优先选成熟库（如 <code>santhosh-tekuri/jsonschema</code>、<code>pmezard/go-difflib</code>），不要手写。</div>
 </div>
 
-<!-- ============ 3. 当前完成 ============ -->
-<h2 id="current">3. 当前已完成（核心垂直切片）</h2>
+<!-- ============ 3. 目录结构映射 ============ -->
+<h2 id="mapping">3. 目录结构映射（TS → Go）</h2>
+<div class="card">
+  <p>这是整个重构的骨架。Go 目录树与 <code>packages/agent/src/</code> 一一对应：</p>
+  <div class="file-tree">
+    <div class="dir">packages/agent/src/</div>
+    <div class="file">&nbsp;&nbsp;├── types.ts <span class="arrow">→</span> go/agent/types.go</div>
+    <div class="file">&nbsp;&nbsp;├── agent.ts <span class="arrow">→</span> go/agent/agent.go</div>
+    <div class="file">&nbsp;&nbsp;├── agent-loop.ts <span class="arrow">→</span> go/agent/agent_loop.go</div>
+    <div class="file">&nbsp;&nbsp;├── stream-fn.ts <span class="arrow">→</span> go/agent/stream.go</div>
+    <div class="file">&nbsp;&nbsp;├── proxy.ts <span class="arrow">→</span> go/agent/proxy.go</div>
+    <div class="file">&nbsp;&nbsp;├── index.ts <span class="arrow">→</span> go/agent/agent.go（导出聚合）</div>
+    <div class="file">&nbsp;&nbsp;├── node.ts <span class="arrow">→</span> go/agent/node.go（Node 环境入口）</div>
+    <div class="file">&nbsp;&nbsp;├── harness/ <span class="arrow">→</span> go/agent/harness/</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;├── types.ts <span class="arrow">→</span> harness/types.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;├── agent-harness.ts <span class="arrow">→</span> harness/agent_harness.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;├── events.ts <span class="arrow">→</span> harness/events.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;├── messages.ts <span class="arrow">→</span> harness/messages.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;├── prompt-templates.ts <span class="arrow">→</span> harness/prompt_templates.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;├── reducer.ts <span class="arrow">→</span> harness/reducer.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;├── result.ts <span class="arrow">→</span> harness/result.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;├── skills.ts <span class="arrow">→</span> harness/skills.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;├── system-prompt.ts <span class="arrow">→</span> harness/system_prompt.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;├── telemetry.ts <span class="arrow">→</span> harness/telemetry.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;├── env/ <span class="arrow">→</span> harness/env/</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;└── nodejs.ts <span class="arrow">→</span> env/nodejs.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;├── tools/ <span class="arrow">→</span> harness/tools/</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── bash.ts <span class="arrow">→</span> tools/bash.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── edit-diff.ts <span class="arrow">→</span> tools/edit_diff.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── edit.ts <span class="arrow">→</span> tools/edit.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── file-mutation-queue.ts <span class="arrow">→</span> tools/file_mutation_queue.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── image.ts <span class="arrow">→</span> tools/image.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── index.ts <span class="arrow">→</span> tools/index.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── path-utils.ts <span class="arrow">→</span> tools/path_utils.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── read.ts <span class="arrow">→</span> tools/read.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── tool-context.ts <span class="arrow">→</span> tools/tool_context.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;└── write.ts <span class="arrow">→</span> tools/write.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;├── utils/ <span class="arrow">→</span> harness/utils/</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── shell-output.ts <span class="arrow">→</span> utils/shell_output.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;└── truncate.ts <span class="arrow">→</span> utils/truncate.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;├── session/ <span class="arrow">→</span> harness/session/</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── context.ts <span class="arrow">→</span> session/context.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── index.ts <span class="arrow">→</span> session/index.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── jsonl.ts <span class="arrow">→</span> session/jsonl.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── memory.ts <span class="arrow">→</span> session/memory.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── search.ts <span class="arrow">→</span> session/search.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── session.ts <span class="arrow">→</span> session/session.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── state.ts <span class="arrow">→</span> session/state.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── types.ts <span class="arrow">→</span> session/types.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── jsonl/ <span class="arrow">→</span> session/jsonl/</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── codec.ts <span class="arrow">→</span> jsonl/codec.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── errors.ts <span class="arrow">→</span> jsonl/errors.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── repo.ts <span class="arrow">→</span> jsonl/repo.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── storage.ts <span class="arrow">→</span> jsonl/storage.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;└── types.ts <span class="arrow">→</span> jsonl/types.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;└── testing/ <span class="arrow">→</span> session/testing/</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── conformance.ts <span class="arrow">→</span> testing/conformance.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── index.ts <span class="arrow">→</span> testing/index.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── types.ts <span class="arrow">→</span> testing/types.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;└── compaction/ <span class="arrow">→</span> harness/compaction/</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── branch-summarization.ts <span class="arrow">→</span> compaction/branch_summarization.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── compaction.ts <span class="arrow">→</span> compaction/compaction.go</div>
+    <div class="file">&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── utils.ts <span class="arrow">→</span> compaction/utils.go</div>
+    <div class="file">&nbsp;&nbsp;└── api/openai-completions.ts <span class="arrow">→</span> go/agent/openai.go（provider）</div>
+  </div>
+  <div class="warn"><strong>命名约定：</strong>TS 的 kebab-case 文件名 → Go 的 snake_case（如 <code>agent-harness.ts</code> → <code>agent_harness.go</code>）。每个子目录是一个独立 Go 包（<code>package harness</code>、<code>package tools</code>、<code>package session</code> 等），包间依赖单向、无环（Rule 4）。</div>
+</div>
+
+<!-- ============ 4. 当前完成 ============ -->
+<h2 id="current">4. 当前已完成（核心垂直切片）</h2>
 <div class="card done">
   <p><span class="tag done">已完成</span> 以下文件已实现并通过 <code>go build</code> / <code>go vet</code> / <code>go test</code> / <code>gofmt</code>，且用真实 <code>opencode_go</code> 配置端到端验证（含工具调用）。</p>
 </div>
@@ -206,31 +223,31 @@
 <div class="grid">
   <div class="card done">
     <h4>types.go <span class="muted">(382 行)</span></h4>
-    <p>核心数据模型：<code>Message</code>、<code>ContentBlock</code>、<code>Model</code>、<code>AgentTool</code>、<code>AgentState</code>、<code>Usage/Cost</code>、事件类型、思考级别、传输方式。</p>
+    <p>核心数据模型：<code>Message</code>、<code>ContentBlock</code>、<code>Model</code>、<code>AgentTool</code>、<code>AgentState</code>、<code>Usage/Cost</code>、事件类型、思考级别、传输方式。对应 <code>types.ts</code>。</p>
   </div>
   <div class="card done">
     <h4>event_stream.go <span class="muted">(114 行)</span></h4>
-    <p>泛型 <code>EventStream[T,R]</code> + <code>AssistantMessageEventStream</code>，支持 push 与异步迭代，对应原 <code>utils/event-stream.ts</code>。</p>
+    <p>泛型 <code>EventStream[T,R]</code> + <code>AssistantMessageEventStream</code>，支持 push 与异步迭代。对应 <code>utils/event-stream.ts</code>。</p>
   </div>
   <div class="card done">
     <h4>openai.go <span class="muted">(479 行)</span></h4>
-    <p>OpenAI 兼容 <code>/chat/completions</code> 流式 provider：SSE 解析、thinking 块、工具调用参数累积、usage、stop-reason 映射。对应原 <code>api/openai-completions.ts</code>。</p>
+    <p>OpenAI 兼容 <code>/chat/completions</code> 流式 provider：SSE 解析、thinking 块、工具调用参数累积、usage、stop-reason 映射。对应 <code>api/openai-completions.ts</code>。</p>
   </div>
   <div class="card done">
     <h4>agent_loop.go <span class="muted">(743 行)</span></h4>
-    <p><code>RunAgentLoop</code> / <code>RunAgentLoopContinue</code>，串行 + 并行工具执行、steering/follow-up 队列、before/after 工具钩子、stop-after-turn。对应原 <code>agent-loop.ts</code>。</p>
+    <p><code>RunAgentLoop</code> / <code>RunAgentLoopContinue</code>，串行 + 并行工具执行、steering/follow-up 队列、before/after 工具钩子、stop-after-turn。对应 <code>agent-loop.ts</code>。</p>
   </div>
   <div class="card done">
     <h4>agent.go <span class="muted">(460 行)</span></h4>
-    <p>有状态 <code>Agent</code> 类：prompt / continue / steer / followUp / abort / reset / 事件监听。对应原 <code>agent.ts</code>。</p>
+    <p>有状态 <code>Agent</code> 类：prompt / continue / steer / followUp / abort / reset / 事件监听。对应 <code>agent.ts</code>。</p>
   </div>
   <div class="card done">
     <h4>validation.go <span class="muted">(224 行)</span></h4>
-    <p><code>validateToolArguments</code>：JSON Schema 类型强制转换 + 校验。对应原 <code>utils/validation.ts</code>。</p>
+    <p><code>validateToolArguments</code>：JSON Schema 类型强制转换 + 校验。对应 <code>utils/validation.ts</code>。</p>
   </div>
   <div class="card done">
     <h4>proxy.go <span class="muted">(206 行)</span></h4>
-    <p><code>StreamProxy</code>：经服务器代理 LLM 调用，客户端重建 partial 消息。对应原 <code>proxy.ts</code>。</p>
+    <p><code>StreamProxy</code>：经服务器代理 LLM 调用，客户端重建 partial 消息。对应 <code>proxy.ts</code>。</p>
   </div>
   <div class="card done">
     <h4>config.go + config.yaml <span class="muted">(51 行)</span></h4>
@@ -238,7 +255,7 @@
   </div>
   <div class="card done">
     <h4>stream.go <span class="muted">(44 行)</span></h4>
-    <p><code>StreamFn</code> 类型、<code>SetDefaultStreamFn</code>、<code>OpenAIChatCompletionsStreamFn</code>。对应原 <code>stream-fn.ts</code>。</p>
+    <p><code>StreamFn</code> 类型、<code>SetDefaultStreamFn</code>、<code>OpenAIChatCompletionsStreamFn</code>。对应 <code>stream-fn.ts</code>。</p>
   </div>
 </div>
 
@@ -251,56 +268,55 @@ The current time is **2026-08-09T12:00:00Z** (UTC).</code></pre>
   <p class="muted">模型与 key 从 <code>config.yaml</code> 读取，无需命令行传 key。</p>
 </div>
 
-<!-- ============ 4. 路线图 ============ -->
-<h2 id="roadmap">4. 重构路线图（分阶段）</h2>
+<!-- ============ 5. 路线图 ============ -->
+<h2 id="roadmap">5. 重构路线图（分阶段）</h2>
 <div class="card">
-  <p>按"先跑通再扩展"（Rule 3）排序。每阶段结束都必须能跑通一个真实任务，再进入下一阶段。</p>
+  <p>按"先跑通再扩展"（Rule 3）排序。每阶段结束都必须能跑通一个真实任务，再进入下一阶段。每阶段完成后单独 git 提交，便于审核。</p>
   <table>
-    <tr><th>阶段</th><th>内容</th><th>价值</th><th>对应原文件</th><th>状态</th></tr>
+    <tr><th>阶段</th><th>内容</th><th>价值</th><th>对应原目录</th><th>状态</th></tr>
     <tr>
       <td>阶段 0</td><td>核心垂直切片</td><td>能对话 + 能调工具</td>
       <td><code>agent.ts / agent-loop.ts / openai-completions.ts / proxy.ts / types.ts</code></td>
       <td><span class="tag done">已完成</span></td>
     </tr>
     <tr>
-      <td>阶段 1</td><td>文件工具 + Bash + ExecutionEnv</td><td>能改代码、能跑命令</td>
-      <td><code>harness/tools/*</code>、<code>harness/env/nodejs.ts</code></td>
+      <td>阶段 1</td><td>ExecutionEnv + 文件工具 + Bash</td><td>能改代码、能跑命令</td>
+      <td><code>harness/env/</code>、<code>harness/tools/</code>、<code>harness/utils/</code></td>
       <td><span class="tag todo">待做</span></td>
     </tr>
     <tr>
       <td>阶段 2</td><td>会话持久化（Session + JSONL）</td><td>重启不丢上下文</td>
-      <td><code>harness/session/*</code>、<code>jsonl/*</code></td>
+      <td><code>harness/session/</code>、<code>harness/session/jsonl/</code></td>
       <td><span class="tag todo">待做</span></td>
     </tr>
     <tr>
       <td>阶段 3</td><td>Lane 系统（AgentHarness）</td><td>多会话并行、断点续跑</td>
-      <td><code>harness/agent-harness.ts</code></td>
+      <td><code>harness/agent-harness.ts</code>、<code>harness/events.ts</code>、<code>harness/reducer.ts</code></td>
       <td><span class="tag todo">待做</span></td>
     </tr>
     <tr>
       <td>阶段 4</td><td>上下文压缩（Compaction）</td><td>长会话不爆上下文</td>
-      <td><code>harness/compaction/*</code></td>
+      <td><code>harness/compaction/</code></td>
       <td><span class="tag todo">待做</span></td>
     </tr>
     <tr>
       <td>阶段 5</td><td>Skills / 系统提示 / 遥测</td><td>可扩展 + 可观测</td>
-      <td><code>harness/skills.ts / system-prompt.ts / telemetry.ts</code></td>
+      <td><code>harness/skills.ts / system-prompt.ts / prompt-templates.ts / telemetry.ts</code></td>
       <td><span class="tag todo">待做</span></td>
     </tr>
   </table>
 </div>
 
-<!-- ============ 5. 阶段一 ============ -->
-<h2 id="phase1">5. 阶段一：文件工具 + Bash + ExecutionEnv</h2>
+<!-- ============ 6. 阶段一 ============ -->
+<h2 id="phase1">6. 阶段一：ExecutionEnv + 文件工具 + Bash</h2>
 <div class="card todo">
   <p><span class="tag todo">待做</span> <strong>目标：</strong>让 Agent 能完成一个真实任务——读文件 → 改文件 → 跑命令。这是从"能对话"到"能干活"的分水岭，且不依赖后续持久化。</p>
 </div>
 
-<h3>5.1 定义 ExecutionEnv 抽象（对应 <code>harness/types.ts</code>）</h3>
+<h3>6.1 harness/types.go（对应 <code>harness/types.ts</code>）</h3>
 <div class="card">
-  <p>把文件与进程操作隔离到边界（Rule 4），方便测试与沙箱替换。原 TS 是 <code>FileSystem</code> + <code>Shell</code> 两个接口，Go 里用 interface 表达：</p>
-  <pre><code>// 文件系统能力（对应原 FileSystem）
-type FileSystem interface {
+  <p>定义 <code>Result[T,E]</code>、<code>ok/err</code>、<code>FileError</code>、<code>ExecutionError</code>、<code>FileSystem</code>、<code>Shell</code>、<code>ExecutionEnv</code> 接口。所有方法返回 <code>Result</code>，<strong>绝不 panic / 抛错</strong>，失败编码进返回值。错误码沿用原 <code>FileErrorCode</code> / <code>ExecutionErrorCode</code>。</p>
+  <pre><code>type FileSystem interface {
     Cwd() string
     AbsolutePath(path string, ctx context.Context) (Result[string, *FileError], error)
     ReadTextFile(path string, ctx context.Context) (Result[string, *FileError], error)
@@ -314,107 +330,95 @@ type FileSystem interface {
     Remove(path string, opts *RemoveOptions) (Result[struct{}, *FileError], error)
     Cleanup() error
 }
-
-// 进程执行能力（对应原 Shell）
 type Shell interface {
     Exec(command string, opts *ShellExecOptions) (Result[ExecResult, *ExecutionError], error)
     Cleanup() error
 }
-
 type ExecutionEnv interface { FileSystem; Shell }</code></pre>
-  <p><strong>关键点：</strong>所有方法返回 <code>Result[T, E]</code>（对应原 <code>ok/err</code>），<strong>绝不 panic / 抛错</strong>，失败编码进返回值。错误码沿用原 <code>FileErrorCode</code> / <code>ExecutionErrorCode</code>。</p>
 </div>
 
-<h3>5.2 实现 NodeJS 环境（对应 <code>harness/env/nodejs.ts</code>）</h3>
+<h3>6.2 harness/env/nodejs.go（对应 <code>harness/env/nodejs.ts</code>，695 行）</h3>
 <div class="card">
   <p>用 Go 标准库实现 <code>ExecutionEnv</code>：</p>
   <ul>
     <li><code>os.ReadFile / os.WriteFile / os.MkdirAll / os.RemoveAll / os.Stat / os.ReadDir</code> → 文件操作</li>
-    <li><code>os/exec</code> + <code>context</code> → 命令执行，支持超时、abort、stdout/stderr 分块回调</li>
+    <li><code>os/exec</code> + <code>context</code> → 命令执行，支持超时、abort、stdout/stderr 分块回调、进程树 kill</li>
     <li>错误码映射：<code>os.IsNotExist → not_found</code>、<code>os.IsPermission → permission_denied</code> 等</li>
+    <li>路径规范化：<code>~</code>、<code>file://</code>、相对路径基于 <code>cwd</code> 解析</li>
   </ul>
-  <div class="warn"><strong>注意：</strong>原 <code>nodejs.ts</code> 有 695 行，含大量路径规范化、符号链接处理、临时目录/文件。Go 的 <code>filepath</code> 与 <code>os.CreateTemp</code> 可覆盖大部分，但符号链接语义（<code>canonicalPath</code> 不跟随）需仔细对齐。</div>
+  <div class="warn"><strong>注意：</strong>原 <code>nodejs.ts</code> 有 695 行，含大量路径规范化、符号链接处理、临时目录/文件、进程树 kill。Go 的 <code>filepath</code>、<code>os.CreateTemp</code>、<code>os/exec</code> 可覆盖大部分，但符号链接语义（<code>canonicalPath</code> 不跟随）需仔细对齐。</div>
 </div>
 
-<h3>5.3 文件工具（对应 <code>harness/tools/read.ts / write.ts / edit.ts / edit-diff.ts</code>）</h3>
+<h3>6.3 harness/utils/（对应 <code>harness/utils/</code>）</h3>
+<div class="card">
+  <p><code>truncate.go</code>（对应 <code>truncate.ts</code>，350 行）：<code>truncateHead</code>、<code>formatSize</code>、<code>DEFAULT_MAX_LINES</code>、<code>DEFAULT_MAX_BYTES</code>。<code>shell_output.go</code>（对应 <code>shell-output.ts</code>）：命令输出格式化。</p>
+</div>
+
+<h3>6.4 harness/tools/（对应 <code>harness/tools/</code>）</h3>
 <div class="card">
   <p>把每个工具实现为 <code>AgentTool</code>，参数用 JSON Schema：</p>
   <table>
-    <tr><th>工具</th><th>作用</th><th>关键实现点</th></tr>
-    <tr><td><code>read_file</code></td><td>读文件（可限行数）</td><td>调用 <code>ReadTextLines</code>，超长截断</td></tr>
-    <tr><td><code>write_file</code></td><td>写文件</td><td>调用 <code>WriteFile</code>，自动建父目录</td></tr>
-    <tr><td><code>edit_file</code></td><td>精确替换</td><td>字符串查找替换，找不到报错</td></tr>
-    <tr><td><code>edit_diff</code></td><td>diff 应用</td><td>解析 unified diff 并应用（对应 <code>edit-diff.ts</code>，500 行）</td></tr>
-    <tr><td><code>list_dir</code></td><td>列目录</td><td>调用 <code>ListDir</code></td></tr>
+    <tr><th>Go 文件</th><th>对应 TS</th><th>工具</th><th>关键实现点</th></tr>
+    <tr><td><code>read.go</code></td><td><code>read.ts</code></td><td><code>read</code></td><td>读文件（可限行数/偏移），图片转附件，超长截断</td></tr>
+    <tr><td><code>write.go</code></td><td><code>write.ts</code></td><td><code>write</code></td><td>写文件，自动建父目录</td></tr>
+    <tr><td><code>edit.go</code></td><td><code>edit.ts</code></td><td><code>edit</code></td><td>精确字符串替换，找不到报错</td></tr>
+    <tr><td><code>edit_diff.go</code></td><td><code>edit-diff.ts</code></td><td><code>edit_diff</code></td><td>解析 unified diff 并应用（500 行）</td></tr>
+    <tr><td><code>bash.go</code></td><td><code>bash.ts</code></td><td><code>bash</code></td><td>执行命令，超时/abort/流式输出</td></tr>
+    <tr><td><code>file_mutation_queue.go</code></td><td><code>file-mutation-queue.ts</code></td><td>—</td><td>串行化文件写操作，避免并发覆盖</td></tr>
+    <tr><td><code>path_utils.go</code></td><td><code>path-utils.ts</code></td><td>—</td><td>路径解析辅助</td></tr>
+    <tr><td><code>image.go</code></td><td><code>image.ts</code></td><td>—</td><td>图片 MIME 检测、base64 编码</td></tr>
+    <tr><td><code>tool_context.go</code></td><td><code>tool-context.ts</code></td><td>—</td><td>工具上下文类型</td></tr>
+    <tr><td><code>index.go</code></td><td><code>index.ts</code></td><td>—</td><td>工具聚合导出</td></tr>
   </table>
-  <p><strong>文件变更队列（<code>file-mutation-queue.ts</code>）：</strong>串行化文件写操作，避免并发工具调用互相覆盖。Go 用 <code>sync.Mutex</code> 或单 goroutine 队列实现。</p>
   <div class="warn"><strong>注意：</strong><code>edit-diff.ts</code> 依赖 <code>diff</code> 库（unified diff 解析）。Go 建议用 <code>pmezard/go-difflib</code> 或 <code>sergi/go-diff</code>，不要手写 diff 解析（Rule 5）。</div>
 </div>
 
-<h3>5.4 Bash 工具（对应 <code>harness/tools/bash.ts</code> + <code>utils/shell-output.ts</code>）</h3>
-<div class="card">
-  <p>让模型能执行命令：</p>
-  <ul>
-    <li>参数：<code>command</code>、<code>cwd</code>、<code>timeout</code>、<code>env</code></li>
-    <li>用 <code>os/exec</code> + <code>context.WithTimeout</code> 实现超时与 abort</li>
-    <li>stdout/stderr 分块回调 → 通过 <code>onUpdate</code> 流式上报（对应 <code>tool_execution_update</code> 事件）</li>
-    <li>输出截断（对应 <code>utils/truncate.ts</code>，350 行）</li>
-  </ul>
-</div>
-
-<h3>5.5 阶段一验收</h3>
+<h3>6.5 阶段一验收</h3>
 <div class="ok">
-  <strong>真实任务验证：</strong>让模型自己读一个 Go 文件 → 用 <code>edit_file</code> 改一行 → 用 <code>bash</code> 跑 <code>go test</code>，确认改动生效。跑通即进入阶段二。
+  <strong>真实任务验证：</strong>让模型自己读一个 Go 文件 → 用 <code>edit</code> 改一行 → 用 <code>bash</code> 跑 <code>go test</code>，确认改动生效。跑通即进入阶段二。
 </div>
 
-<!-- ============ 6. 阶段二 ============ -->
-<h2 id="phase2">6. 阶段二：会话持久化（Session + JSONL）</h2>
+<!-- ============ 7. 阶段二 ============ -->
+<h2 id="phase2">7. 阶段二：会话持久化（Session + JSONL）</h2>
 <div class="card todo">
   <p><span class="tag todo">待做</span> <strong>目标：</strong>把对话落盘成 JSONL，支持多会话、断点续跑。这是"强大"的关键——重启不丢上下文。</p>
 </div>
 
-<h3>6.1 数据模型（对应 <code>harness/session/types.ts</code>，393 行）</h3>
+<h3>7.1 session/types.go（对应 <code>harness/session/types.ts</code>，393 行）</h3>
 <div class="card">
   <p>定义 <code>Entry</code>（会话条目）、<code>SessionTree</code>（分支树）、<code>ProvisionedEntry</code> 等类型。原 TS 用 union 区分条目类型（user/assistant/toolResult/compaction/branchSummary 等）。</p>
 </div>
 
-<h3>6.2 JSONL 编解码（对应 <code>harness/session/jsonl/codec.ts</code>）</h3>
+<h3>7.2 session/jsonl/（对应 <code>harness/session/jsonl/</code>）</h3>
 <div class="card">
-  <p>每条记录一行 JSON。Go 用 <code>encoding/json</code> + <code>bufio.Scanner</code> 逐行读写。需处理：</p>
-  <ul>
-    <li>类型判别（<code>type</code> 字段）</li>
-    <li>版本字段（<code>version</code>）</li>
-    <li>损坏行容错（对应 <code>jsonl/errors.ts</code>）</li>
-  </ul>
+  <table>
+    <tr><th>Go 文件</th><th>对应 TS</th><th>职责</th></tr>
+    <tr><td><code>codec.go</code></td><td><code>codec.ts</code></td><td>每条记录一行 JSON，类型判别 + 版本字段</td></tr>
+    <tr><td><code>errors.go</code></td><td><code>errors.ts</code></td><td>损坏行容错</td></tr>
+    <tr><td><code>storage.go</code></td><td><code>storage.ts</code>（277 行）</td><td>文件存储：追加写、原子重命名、索引</td></tr>
+    <tr><td><code>repo.go</code></td><td><code>repo.ts</code></td><td>多会话管理：创建、查找、删除</td></tr>
+    <tr><td><code>types.go</code></td><td><code>types.ts</code></td><td>JSONL 记录类型</td></tr>
+  </table>
+  <p>Go 用 <code>encoding/json</code> + <code>bufio.Scanner</code> 逐行读写；<code>os.OpenFile(O_APPEND)</code> + <code>os.Rename</code> 实现原子性。</p>
 </div>
 
-<h3>6.3 存储层（对应 <code>harness/session/jsonl/storage.ts</code>，277 行）</h3>
+<h3>7.3 session/session.go + memory.go（对应 <code>session.ts</code>，299 行 + <code>memory.ts</code>）</h3>
 <div class="card">
-  <p>文件存储：追加写、原子重命名、索引。Go 用 <code>os.OpenFile(O_APPEND)</code> + <code>os.Rename</code> 实现原子性。</p>
+  <p><code>Session</code> 接口 + 内存实现（不落盘，用于测试）。</p>
 </div>
 
-<h3>6.4 会话仓库（对应 <code>harness/session/jsonl/repo.ts</code>）</h3>
-<div class="card">
-  <p>多会话管理：创建、查找、删除会话。对应原 <code>Session</code> 接口（<code>session/session.ts</code>，299 行）。</p>
-</div>
-
-<h3>6.5 内存会话（对应 <code>harness/session/memory.ts</code>）</h3>
-<div class="card">
-  <p>不落盘的纯内存实现，用于测试与临时会话。实现同一 <code>Session</code> 接口。</p>
-</div>
-
-<h3>6.6 阶段二验收</h3>
+<h3>7.4 阶段二验收</h3>
 <div class="ok">
   <strong>真实任务验证：</strong>跑一轮对话 → 关闭进程 → 重新加载 JSONL → 用 <code>continue</code> 从上次位置继续，上下文完整。
 </div>
 
-<!-- ============ 7. 阶段三 ============ -->
-<h2 id="phase3">7. 阶段三：Lane 系统（AgentHarness）</h2>
+<!-- ============ 8. 阶段三 ============ -->
+<h2 id="phase3">8. 阶段三：Lane 系统（AgentHarness）</h2>
 <div class="card todo">
   <p><span class="tag todo">待做</span> <strong>目标：</strong>多 lane 并行、完整操作面（prompt/steer/followUp/nextRun/abort/resume/compact/navigateTree）。</p>
 </div>
 
-<h3>7.1 AgentLane 接口（对应 <code>harness/agent-harness.ts</code>，508 行）</h3>
+<h3>8.1 harness/agent_harness.go（对应 <code>harness/agent-harness.ts</code>，508 行）</h3>
 <div class="card">
   <p>原 <code>AgentLane</code> 是完整操作面。Go 用 interface 表达：</p>
   <pre><code>type AgentLane interface {
@@ -440,81 +444,74 @@ type ExecutionEnv interface { FileSystem; Shell }</code></pre>
   <p><strong>Result 类型：</strong>原 TS 用 <code>Result&lt;T, E&gt;</code> 区分成功/拒绝（如 <code>LaneBusy</code>、<code>InvalidMessage</code>、<code>Closed</code>）。Go 用 <code>Result[T, E]</code> 泛型 + 错误码。</p>
 </div>
 
-<h3>7.2 操作状态机</h3>
+<h3>8.2 harness/events.go + reducer.go（对应 <code>harness/events.ts</code> + <code>harness/reducer.ts</code>，667 行）</h3>
 <div class="card">
-  <p>原实现有 <code>ActionInfo</code>（append_entry / stream_assistant / execute_tool / fetch_deferred 等）驱动可恢复操作。Go 用状态机 + 事件日志实现，支持 crash 恢复（<code>SuspendedOperation</code>）。</p>
+  <p>事件系统 + 状态归约。原实现有 <code>ActionInfo</code>（append_entry / stream_assistant / execute_tool / fetch_deferred 等）驱动可恢复操作。Go 用状态机 + 事件日志实现，支持 crash 恢复（<code>SuspendedOperation</code>）。</p>
   <div class="warn"><strong>注意：</strong>这是原项目最复杂的部分（<code>conformance.ts</code> 有 1016 行测试）。建议先实现核心操作（prompt/steer/followUp/abort），再补 resume/compact/navigate。</div>
 </div>
 
-<h3>7.3 阶段三验收</h3>
+<h3>8.3 阶段三验收</h3>
 <div class="ok">
   <strong>真实任务验证：</strong>两个 lane 并行跑不同任务；一个 lane 中断后 <code>resume</code> 恢复。
 </div>
 
-<!-- ============ 8. 阶段四 ============ -->
-<h2 id="phase4">8. 阶段四：上下文压缩（Compaction）</h2>
+<!-- ============ 9. 阶段四 ============ -->
+<h2 id="phase4">9. 阶段四：上下文压缩（Compaction）</h2>
 <div class="card todo">
-  <p><span class="tag todo">待做</span> <strong>目标：</strong>长会话不爆上下文窗口。对应 <code>harness/compaction/compaction.ts</code>（848 行）+ <code>branch-summarization.ts</code>（280 行）。</p>
+  <p><span class="tag todo">待做</span> <strong>目标：</strong>长会话不爆上下文窗口。对应 <code>harness/compaction/</code>。</p>
 </div>
 
-<h3>8.1 Token 估算（对应 <code>compaction.ts</code> 的 estimateTokens）</h3>
+<h3>9.1 compaction/compaction.go（对应 <code>compaction.ts</code>，848 行）</h3>
 <div class="card">
-  <p>估算消息 token 数。原实现有 <code>estimateContextTokens</code> / <code>estimateTokens</code> / <code>calculateContextTokens</code>。Go 用字符数近似或接入成熟 tokenizer。</p>
+  <table>
+    <tr><th>函数</th><th>职责</th></tr>
+    <tr><td><code>estimateTokens</code> / <code>estimateContextTokens</code></td><td>估算消息 token 数</td></tr>
+    <tr><td><code>shouldCompact</code></td><td>判断是否该压缩</td></tr>
+    <tr><td><code>findCutPoint</code> / <code>findTurnStartIndex</code></td><td>找切点、找轮次起点</td></tr>
+    <tr><td><code>generateSummary</code> / <code>generateSummaryWithUsage</code></td><td>调用 LLM 生成历史摘要（复用阶段 0 的 <code>StreamFn</code>）</td></tr>
+    <tr><td><code>serializeConversation</code> / <code>prepareCompaction</code></td><td>序列化对话、准备压缩</td></tr>
+  </table>
+  <p>逻辑多为纯函数，易移植。token 估算用字符数近似或接入成熟 tokenizer。</p>
 </div>
 
-<h3>8.2 压缩决策（对应 <code>shouldCompact</code> / <code>findCutPoint</code> / <code>findTurnStartIndex</code>）</h3>
-<div class="card">
-  <p>判断是否该压缩、找切点、找轮次起点。逻辑纯函数，易移植。</p>
-</div>
-
-<h3>8.3 摘要生成（对应 <code>generateSummary</code> / <code>generateSummaryWithUsage</code>）</h3>
-<div class="card">
-  <p>调用 LLM 生成历史摘要。复用阶段 0 的 <code>StreamFn</code>。</p>
-</div>
-
-<h3>8.4 分支摘要（对应 <code>branch-summarization.ts</code>）</h3>
+<h3>9.2 compaction/branch_summarization.go（对应 <code>branch-summarization.ts</code>，280 行）</h3>
 <div class="card">
   <p>为分支树生成摘要，用于 <code>navigateTree</code> 时恢复上下文。</p>
 </div>
 
-<h3>8.5 阶段四验收</h3>
+<h3>9.3 阶段四验收</h3>
 <div class="ok">
   <strong>真实任务验证：</strong>构造超长对话 → 触发压缩 → 摘要替换旧消息 → 后续轮次仍能正确回答。
 </div>
 
-<!-- ============ 9. 阶段五 ============ -->
-<h2 id="phase5">9. 阶段五：Skills / 系统提示 / 遥测</h2>
+<!-- ============ 10. 阶段五 ============ -->
+<h2 id="phase5">10. 阶段五：Skills / 系统提示 / 遥测</h2>
 <div class="card todo">
   <p><span class="tag todo">待做</span> <strong>目标：</strong>可扩展 + 可观测。</p>
 </div>
 
-<h3>9.1 Skills（对应 <code>harness/skills.ts</code>，375 行）</h3>
+<h3>10.1 harness/skills.go（对应 <code>harness/skills.ts</code>，375 行）</h3>
 <div class="card">
   <p>加载 <code>SKILL.md</code>，格式化进 system prompt（XML 块，agentskills.io 规范）。<code>formatSkillsForSystemPrompt</code> 是纯函数。</p>
 </div>
 
-<h3>9.2 系统提示（对应 <code>harness/system-prompt.ts</code>）</h3>
+<h3>10.2 harness/system_prompt.go + prompt_templates.go（对应 <code>system-prompt.ts</code> + <code>prompt-templates.ts</code>）</h3>
 <div class="card">
-  <p>组装 system prompt：基础指令 + skills + 资源。</p>
+  <p>组装 system prompt：基础指令 + skills + 资源。<code>formatPromptTemplateInvocation</code>：模板占位符替换。</p>
 </div>
 
-<h3>9.3 Prompt 模板（对应 <code>harness/prompt-templates.ts</code>）</h3>
-<div class="card">
-  <p><code>formatPromptTemplateInvocation</code>：模板占位符替换。</p>
-</div>
-
-<h3>9.4 遥测（对应 <code>harness/telemetry.ts</code>，615 行）</h3>
+<h3>10.3 harness/telemetry.go（对应 <code>harness/telemetry.ts</code>，615 行）</h3>
 <div class="card">
   <p>span/event 埋点。Go 可用 <code>go.opentelemetry.io/otel</code> 或轻量自实现。原 TS 有 <code>startAiSpan</code> / <code>startHarnessSpan</code>。</p>
 </div>
 
-<h3>9.5 阶段五验收</h3>
+<h3>10.4 阶段五验收</h3>
 <div class="ok">
   <strong>真实任务验证：</strong>加载一个 <code>SKILL.md</code>，模型能按 skill 指令工作；遥测能记录一次完整 run 的 span。
 </div>
 
-<!-- ============ 10. 验证 ============ -->
-<h2 id="verification">10. 验证与质量门禁</h2>
+<!-- ============ 11. 验证 ============ -->
+<h2 id="verification">11. 验证与质量门禁</h2>
 <div class="card">
   <p>每个阶段完成后，必须通过以下门禁才能提交：</p>
   <table>
@@ -525,40 +522,11 @@ type ExecutionEnv interface { FileSystem; Shell }</code></pre>
     <tr><td>测试</td><td><code>go test ./...</code></td><td>全部通过</td></tr>
     <tr><td>端到端</td><td><code>go run ./cmd/example "..."</code></td><td>真实配置跑通</td></tr>
   </table>
-  <div class="warn"><strong>安全提醒：</strong><code>config.yaml</code> 含真实 API key，若仓库共享应加入 <code>.gitignore</code>，或改用环境变量注入。</div>
-</div>
-
-<!-- ============ 11. 文件结构 ============ -->
-<h2 id="filemap">11. 目标文件结构总览</h2>
-<div class="card">
-  <div class="file-tree">
-    <div class="dir">go/agent/</div>
-    <div class="file">&nbsp;&nbsp;├── go.mod <span class="note">(模块定义)</span></div>
-    <div class="file">&nbsp;&nbsp;├── config.yaml <span class="note">(真实配置：模型 + key)</span></div>
-    <div class="file">&nbsp;&nbsp;├── config.go <span class="note">(配置加载)</span></div>
-    <div class="file">&nbsp;&nbsp;├── types.go <span class="note">(核心数据模型)</span></div>
-    <div class="file">&nbsp;&nbsp;├── event_stream.go <span class="note">(事件流)</span></div>
-    <div class="file">&nbsp;&nbsp;├── stream.go <span class="note">(StreamFn)</span></div>
-    <div class="file">&nbsp;&nbsp;├── openai.go <span class="note">(OpenAI 兼容流)</span></div>
-    <div class="file">&nbsp;&nbsp;├── validation.go <span class="note">(参数校验)</span></div>
-    <div class="file">&nbsp;&nbsp;├── agent_loop.go <span class="note">(agent 循环)</span></div>
-    <div class="file">&nbsp;&nbsp;├── agent.go <span class="note">(Agent 类)</span></div>
-    <div class="file">&nbsp;&nbsp;├── proxy.go <span class="note">(代理流)</span></div>
-    <div class="file new">&nbsp;&nbsp;├── env.go <span class="note">(阶段一：ExecutionEnv 接口)</span></div>
-    <div class="file new">&nbsp;&nbsp;├── env_nodejs.go <span class="note">(阶段一：NodeJS 环境实现)</span></div>
-    <div class="file new">&nbsp;&nbsp;├── tools/ <span class="note">(阶段一：read/write/edit/edit_diff/bash)</span></div>
-    <div class="file new">&nbsp;&nbsp;├── session/ <span class="note">(阶段二：Session + JSONL)</span></div>
-    <div class="file new">&nbsp;&nbsp;├── harness.go <span class="note">(阶段三：AgentHarness / AgentLane)</span></div>
-    <div class="file new">&nbsp;&nbsp;├── compaction/ <span class="note">(阶段四：上下文压缩)</span></div>
-    <div class="file new">&nbsp;&nbsp;├── skills.go <span class="note">(阶段五：Skills)</span></div>
-    <div class="file new">&nbsp;&nbsp;├── telemetry.go <span class="note">(阶段五：遥测)</span></div>
-    <div class="file">&nbsp;&nbsp;├── *_test.go <span class="note">(各阶段测试)</span></div>
-    <div class="file">&nbsp;&nbsp;└── cmd/example/ <span class="note">(端到端示例)</span></div>
-  </div>
+  <div class="warn"><strong>安全提醒：</strong><code>config.yaml</code> 含真实 API key，已加入 <code>.gitignore</code>，不会提交。仓库提交 <code>config.example.yaml</code> 模板。</div>
 </div>
 
 <footer>
-  <p>pi/go/agent 重构文档 · 生成于 2026-08-09 · 当前进度：阶段 0 已完成，阶段 1 待开始</p>
+  <p>pi/go/agent 重构文档 · 生成于 2026-08-09 · 当前进度：阶段 0 已完成，阶段 1 待开始 · 仓库根：<code>go/</code></p>
 </footer>
 
 </div>
