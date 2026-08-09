@@ -105,6 +105,7 @@
     <li><a href="#overview">项目概览与目标</a></li>
     <li><a href="#principles">重构原则（工程规范）</a></li>
     <li><a href="#mapping">目录结构映射（TS → Go）</a></li>
+    <li><a href="#target-tree">完整改造后目录树（最终目标）</a></li>
     <li><a href="#impact">现有实现的影响（文件是否移动）</a></li>
     <li><a href="#current">当前已完成（核心垂直切片）</a></li>
     <li><a href="#roadmap">重构路线图（分阶段）</a></li>
@@ -213,6 +214,86 @@
     <div class="file">&nbsp;&nbsp;└── api/openai-completions.ts <span class="arrow">→</span> go/agent/openai.go（provider）</div>
   </div>
   <div class="warn"><strong>命名约定：</strong>TS 的 kebab-case 文件名 → Go 的 snake_case（如 <code>agent-harness.ts</code> → <code>agent_harness.go</code>）。每个子目录是一个独立 Go 包（<code>package harness</code>、<code>package tools</code>、<code>package session</code> 等），包间依赖单向、无环（Rule 4）。</div>
+</div>
+
+<h3 id="target-tree">3.2 完整改造后目录树（最终目标）</h3>
+<div class="card">
+  <p>这是改造完成后的完整目录树，包含<strong>所有文件名</strong>。后续实现严格按此结构落盘，不随意增删文件。标注：<span class="tag done">已完成</span> = 阶段 0 已实现；<span class="tag todo">待做</span> = 后续阶段新增。</p>
+  <div class="file-tree">
+    <div class="dir">go/</div>
+    <div class="file">&nbsp;&nbsp;├── .gitignore <span class="note">(忽略 config.yaml / 构建产物)</span></div>
+    <div class="file">&nbsp;&nbsp;├── go.mod <span class="note">(模块 github.com/earendil-works/pi/go/agent)</span></div>
+    <div class="file">&nbsp;&nbsp;├── go.sum</div>
+    <div class="file">&nbsp;&nbsp;├── README.md</div>
+    <div class="file">&nbsp;&nbsp;├── REFACTORING.html <span class="note">(本文档)</span></div>
+    <div class="file">&nbsp;&nbsp;└── agent/ <span class="note">(主包)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;├── config.yaml <span class="note">(真实配置，gitignored)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;├── config.example.yaml <span class="note">(配置模板)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;├── config.go <span class="note">(配置加载)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;├── config_test.go</div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;├── types.go <span class="tag done">已完成</span> <span class="note">(核心数据模型)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;├── agent.go <span class="tag done">已完成</span> <span class="note">(Agent 类 + 导出聚合)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;├── agent_loop.go <span class="tag done">已完成</span> <span class="note">(agent 循环)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;├── stream.go <span class="tag done">已完成</span> <span class="note">(StreamFn)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;├── proxy.go <span class="tag done">已完成</span> <span class="note">(代理流)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;├── openai.go <span class="tag done">已完成</span> <span class="note">(OpenAI 兼容流)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;├── event_stream.go <span class="tag done">已完成</span> <span class="note">(事件流)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;├── validation.go <span class="tag done">已完成</span> <span class="note">(参数校验)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;├── node.go <span class="tag todo">待做</span> <span class="note">(Node 环境入口，对应 node.ts)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;├── agent_test.go <span class="note">(阶段 0 测试)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;├── cmd/example/main.go <span class="note">(端到端示例)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;└── harness/ <span class="note">(package harness)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── types.go <span class="tag todo">待做</span> <span class="note">(Result/FileError/ExecutionEnv 接口)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── result.go <span class="tag todo">待做</span> <span class="note">(ok/err/getOrThrow)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── messages.go <span class="tag todo">待做</span> <span class="note">(消息工具)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── events.go <span class="tag todo">待做</span> <span class="note">(事件系统)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── reducer.go <span class="tag todo">待做</span> <span class="note">(状态归约)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── agent_harness.go <span class="tag todo">待做</span> <span class="note">(AgentHarness / AgentLane)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── skills.go <span class="tag todo">待做</span> <span class="note">(Skills)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── system_prompt.go <span class="tag todo">待做</span> <span class="note">(系统提示)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── prompt_templates.go <span class="tag todo">待做</span> <span class="note">(Prompt 模板)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── telemetry.go <span class="tag todo">待做</span> <span class="note">(遥测)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── env/ <span class="note">(package env)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;└── nodejs.go <span class="tag todo">待做</span> <span class="note">(NodeExecutionEnv)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── tools/ <span class="note">(package tools)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├── index.go <span class="tag todo">待做</span> <span class="note">(工具聚合)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├── tool_context.go <span class="tag todo">待做</span> <span class="note">(工具上下文)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├── path_utils.go <span class="tag todo">待做</span> <span class="note">(路径解析)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├── image.go <span class="tag todo">待做</span> <span class="note">(图片 MIME/base64)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├── file_mutation_queue.go <span class="tag todo">待做</span> <span class="note">(文件写队列)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├── read.go <span class="tag todo">待做</span> <span class="note">(read 工具)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├── write.go <span class="tag todo">待做</span> <span class="note">(write 工具)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├── edit.go <span class="tag todo">待做</span> <span class="note">(edit 工具)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├── edit_diff.go <span class="tag todo">待做</span> <span class="note">(edit_diff 工具)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;└── bash.go <span class="tag todo">待做</span> <span class="note">(bash 工具)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── utils/ <span class="note">(package utils)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├── truncate.go <span class="tag todo">待做</span> <span class="note">(输出截断)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;└── shell_output.go <span class="tag todo">待做</span> <span class="note">(命令输出格式化)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── session/ <span class="note">(package session)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├── index.go <span class="tag todo">待做</span> <span class="note">(会话聚合导出)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├── types.go <span class="tag todo">待做</span> <span class="note">(Entry/SessionTree)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├── session.go <span class="tag todo">待做</span> <span class="note">(Session 接口)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├── memory.go <span class="tag todo">待做</span> <span class="note">(内存会话)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├── context.go <span class="tag todo">待做</span> <span class="note">(会话上下文)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├── state.go <span class="tag todo">待做</span> <span class="note">(会话状态)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├── search.go <span class="tag todo">待做</span> <span class="note">(会话搜索)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├── jsonl.go <span class="tag todo">待做</span> <span class="note">(JSONL 入口)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├── jsonl/ <span class="note">(package jsonl)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── types.go <span class="tag todo">待做</span> <span class="note">(JSONL 记录类型)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── codec.go <span class="tag todo">待做</span> <span class="note">(编解码)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── errors.go <span class="tag todo">待做</span> <span class="note">(损坏行容错)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;├── storage.go <span class="tag todo">待做</span> <span class="note">(文件存储)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;│&nbsp;&nbsp;└── repo.go <span class="tag todo">待做</span> <span class="note">(会话仓库)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;└── testing/ <span class="note">(package testing)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;├── types.go <span class="tag todo">待做</span> <span class="note">(测试类型)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;├── index.go <span class="tag todo">待做</span> <span class="note">(测试聚合)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;└── conformance.go <span class="tag todo">待做</span> <span class="note">(一致性测试)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── compaction/ <span class="note">(package compaction)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── utils.go <span class="tag todo">待做</span> <span class="note">(压缩工具)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── compaction.go <span class="tag todo">待做</span> <span class="note">(压缩逻辑)</span></div>
+    <div class="file">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── branch_summarization.go <span class="tag todo">待做</span> <span class="note">(分支摘要)</span></div>
+  </div>
+  <div class="warn"><strong>实现约束：</strong>后续每个阶段只新增上表标注 <span class="tag todo">待做</span> 的文件，不移动、不重命名、不删除任何 <span class="tag done">已完成</span> 文件。每个子目录的 <code>package</code> 名固定（<code>harness</code> / <code>env</code> / <code>tools</code> / <code>utils</code> / <code>session</code> / <code>jsonl</code> / <code>testing</code> / <code>compaction</code>），包间依赖单向无环。</div>
 </div>
 
 <h3 id="impact">3.1 现有实现的影响（哪些文件需要移动）</h3><div class="card">
