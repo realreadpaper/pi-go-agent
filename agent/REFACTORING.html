@@ -105,6 +105,7 @@
     <li><a href="#overview">项目概览与目标</a></li>
     <li><a href="#principles">重构原则（工程规范）</a></li>
     <li><a href="#mapping">目录结构映射（TS → Go）</a></li>
+    <li><a href="#impact">现有实现的影响（文件是否移动）</a></li>
     <li><a href="#current">当前已完成（核心垂直切片）</a></li>
     <li><a href="#roadmap">重构路线图（分阶段）</a></li>
     <li><a href="#phase1">阶段一：ExecutionEnv + 文件工具 + Bash</a></li>
@@ -212,6 +213,32 @@
     <div class="file">&nbsp;&nbsp;└── api/openai-completions.ts <span class="arrow">→</span> go/agent/openai.go（provider）</div>
   </div>
   <div class="warn"><strong>命名约定：</strong>TS 的 kebab-case 文件名 → Go 的 snake_case（如 <code>agent-harness.ts</code> → <code>agent_harness.go</code>）。每个子目录是一个独立 Go 包（<code>package harness</code>、<code>package tools</code>、<code>package session</code> 等），包间依赖单向、无环（Rule 4）。</div>
+</div>
+
+<h3 id="impact">3.1 现有实现的影响（哪些文件需要移动）</h3><div class="card">
+  <p><strong>结论：阶段 0 已完成的文件全部位于根目录，在目标结构中位置不变，无需移动。</strong>只有后续阶段新增的文件才进入子目录。具体如下：</p>
+  <table>
+    <tr><th>现有文件</th><th>当前位置</th><th>目标位置</th><th>是否移动</th></tr>
+    <tr><td><code>types.go</code></td><td>根</td><td>根（对应 <code>types.ts</code>）</td><td><span class="tag done">不变</span></td></tr>
+    <tr><td><code>agent.go</code></td><td>根</td><td>根（对应 <code>agent.ts</code>）</td><td><span class="tag done">不变</span></td></tr>
+    <tr><td><code>agent_loop.go</code></td><td>根</td><td>根（对应 <code>agent-loop.ts</code>）</td><td><span class="tag done">不变</span></td></tr>
+    <tr><td><code>stream.go</code></td><td>根</td><td>根（对应 <code>stream-fn.ts</code>）</td><td><span class="tag done">不变</span></td></tr>
+    <tr><td><code>proxy.go</code></td><td>根</td><td>根（对应 <code>proxy.ts</code>）</td><td><span class="tag done">不变</span></td></tr>
+    <tr><td><code>openai.go</code></td><td>根</td><td>根（对应 <code>api/openai-completions.ts</code>）</td><td><span class="tag done">不变</span></td></tr>
+    <tr><td><code>event_stream.go</code></td><td>根</td><td>根（对应 pi-ai <code>utils/event-stream.ts</code>）</td><td><span class="tag done">不变</span></td></tr>
+    <tr><td><code>validation.go</code></td><td>根</td><td>根（对应 pi-ai <code>utils/validation.ts</code>）</td><td><span class="tag done">不变</span></td></tr>
+    <tr><td><code>config.go</code> / <code>config.yaml</code></td><td>根</td><td>根（Go 新增，无 TS 对应）</td><td><span class="tag done">不变</span></td></tr>
+  </table>
+  <p><strong>为什么不需要移动：</strong>阶段 0 对应的是原项目 <code>src/</code> 根目录下的文件（<code>types.ts</code>、<code>agent.ts</code>、<code>agent-loop.ts</code>、<code>stream-fn.ts</code>、<code>proxy.ts</code>）以及 pi-ai 的 <code>utils/</code> 工具。这些在原项目中就位于根目录，所以 Go 版也放在根目录，与目标结构天然一致。</p>
+  <p><strong>后续阶段新增文件的位置：</strong></p>
+  <ul>
+    <li>阶段一 → <code>harness/</code>、<code>harness/env/</code>、<code>harness/tools/</code>、<code>harness/utils/</code>（全部新增，不影响现有文件）</li>
+    <li>阶段二 → <code>harness/session/</code>、<code>harness/session/jsonl/</code>（全部新增）</li>
+    <li>阶段三 → <code>harness/agent_harness.go</code>、<code>harness/events.go</code>、<code>harness/reducer.go</code>（全部新增）</li>
+    <li>阶段四 → <code>harness/compaction/</code>（全部新增）</li>
+    <li>阶段五 → <code>harness/skills.go</code>、<code>harness/system_prompt.go</code>、<code>harness/telemetry.go</code>（全部新增）</li>
+  </ul>
+  <div class="ok"><strong>唯一需要注意的：</strong>阶段三的 <code>AgentHarness</code> 会引用阶段 0 的 <code>Agent</code> / <code>AgentLoopConfig</code>，届时 <code>harness/</code> 包需要 import 根包。Go 包间依赖是单向的（根包不依赖子包），符合 Rule 4，无需移动任何现有文件。</div>
 </div>
 
 <!-- ============ 4. 当前完成 ============ -->
