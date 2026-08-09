@@ -1,0 +1,7 @@
+# Copy this file to config.yaml and fill in your real API key.
+# config.yaml is gitignored so the key is never committed.
+ai:
+  provider: opencode_go
+  base_url: https://opencode.ai/zen/go/v1
+  api_key: sk-your-key-here
+  model: deepseek-v4-flash

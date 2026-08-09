@@ -1,0 +1,6 @@
+# Real API keys must never be committed.
+config.yaml
+
+# Build artifacts
+*.test
+*.out
